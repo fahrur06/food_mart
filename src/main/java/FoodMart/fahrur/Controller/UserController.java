@@ -2,6 +2,8 @@ package FoodMart.fahrur.Controller;
 
 import FoodMart.fahrur.DTO.UserDTO;
 import FoodMart.fahrur.Model.User;
+import FoodMart.fahrur.Service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,23 +12,30 @@ import java.util.List;
 @RequestMapping("/user")
 public class UserController {
 
+    @Autowired
+    private UserService userService;
+
     @PostMapping("/create")
-    public User create(@RequestBody UserDTO request){
-        return null;
+    public User create(@RequestBody UserDTO request) {
+        User user = new User();
+        user.setName(request.getName());
+        return userService.create(user);
     }
 
     @PutMapping("/update/{id}")
-    public User update(@PathVariable int id, @RequestBody UserDTO req){
-        return null;
+    public User update(@PathVariable int id, @RequestBody UserDTO req) {
+        User user = new User();
+        user.setName(req.getName());
+        return userService.update(id, user);
     }
 
     @GetMapping("/all")
-    public List<User> findALL(){
-        return null;
+    public List<User> findALL() {
+        return userService.findAll();
     }
 
     @DeleteMapping("/delete/{id}")
-    public Boolean delete (@PathVariable int id){
-        return null;
+    public Boolean delete(@PathVariable int id) {
+        return userService.delete(id);
     }
 }

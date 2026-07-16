@@ -25,9 +25,9 @@ public class UserServiceImp implements UserService  {
     @Override
     public User update(int id, User user) {
         User result = findById(id);
-        if (result != null){
+        if (result != null) {
             result.setName(user.getName());
-            userRepository.save(result);
+            return userRepository.save(result);
         }
         return null;
     }
@@ -35,10 +35,11 @@ public class UserServiceImp implements UserService  {
     @Override
     public Boolean delete(int id) {
         User result = findById(id);
-        if (result != null){
+        if (result != null) {
             userRepository.deleteById(id);
+            return true;
         }
-        return null;
+        return false;
     }
 
     @Override
