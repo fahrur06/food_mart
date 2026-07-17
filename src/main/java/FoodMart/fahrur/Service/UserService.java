@@ -13,5 +13,6 @@ public interface UserService {
     Boolean delete(int id);
     List <User> findAll();
     List <User> filterByName(UserDTO name);
+    List <User> findByNameQuery(UserDTO name);
     User findById (int id);
 }

@@ -39,6 +39,11 @@ public class UserController {
         return userService.filterByName(req);
     }
 
+    @GetMapping("/findByNameQuery")
+    public List<User> findByNameQuery(@RequestBody UserDTO req) {
+        return userService.findByNameQuery(req);
+    }
+
     @DeleteMapping("/delete/{id}")
     public Boolean delete(@PathVariable int id) {
         return userService.delete(id);

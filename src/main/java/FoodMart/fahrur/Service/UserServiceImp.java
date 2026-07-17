@@ -74,6 +74,12 @@ public class UserServiceImp implements UserService  {
         }
     }
 
+    @Override
+    public List<User> findByNameQuery(UserDTO req) {
+        List<User> users = userRepository.findByNameQuery(req.getName());
+        return users;
+    }
+
 
     @Override
     public User findById(int id) {
