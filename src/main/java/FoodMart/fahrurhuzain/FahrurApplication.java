@@ -1,4 +1,4 @@
-package footmart.fahrurhuzain;
+package FoodMart.fahrurhuzain;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
