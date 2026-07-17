@@ -61,10 +61,17 @@ public class UserServiceImp implements UserService  {
     public List<User> filterByName(UserDTO req) {
         List<User> users = userRepository.findAll();
         String name= req.getName();
-        List<User> filteredUsers = users.stream()
-                .filter(user -> user.getName().contains(name))
+        List<String> names = users.stream()
+                .map(User::getName)
                 .toList();
-        return filteredUsers;
+        if (names == null){
+            return null;
+        }else {
+            List<User> filteredUsers = users.stream()
+                    .filter(user -> user.getName().contains(name))
+                    .toList();
+            return filteredUsers;
+        }
     }
 
 
