@@ -1,5 +1,6 @@
 package FoodMart.fahrur.Controller;
 
+import FoodMart.fahrur.DTO.ResponceUserDTO;
 import FoodMart.fahrur.DTO.UserDTO;
 import FoodMart.fahrur.Model.User;
 import FoodMart.fahrur.Service.UserService;
@@ -23,7 +24,7 @@ public class UserController {
     }
 
     @PutMapping("/update/{id}")
-    public User update(@PathVariable int id, @RequestBody UserDTO req) {
+    public ResponceUserDTO update(@PathVariable int id, @RequestBody UserDTO req) {
         User user = new User();
         user.setName(req.getName());
         return userService.update(id, user);
@@ -32,6 +33,10 @@ public class UserController {
     @GetMapping("/all")
     public List<User> findALL() {
         return userService.findAll();
+    }
+    @GetMapping("/filterByName")
+    public List<User> filterByName(@RequestBody UserDTO req) {
+        return userService.filterByName(req);
     }
 
     @DeleteMapping("/delete/{id}")
